@@ -19,8 +19,9 @@ ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
 
 ynh_restore "/var/log/$app/"
 
-ynh_restore "/etc/systemd/system/$app.service"
-systemctl enable $app.service --quiet
+# Not restored from the backup: it names the exact Node.js version of that day, and restoring
+# installs the latest one instead
+ynh_config_add_systemd
 
 yunohost service add $app --description="Monitoring tool" --log="/var/log/$app/$app.log"
 
